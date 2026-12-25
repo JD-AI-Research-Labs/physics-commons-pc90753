@@ -10,7 +10,22 @@ $$
 
 Thus every sufficiently distant site exhibits a spread of at least order $n^{1/4}$, even in the sense of a small-interval probability bound. The conjectured variance power $2/3$, the fixed-parameter Tracy–Widom law and the Airy process limit remain open here. The symmetric extension $\lambda=1$ also satisfies these bounds. There the lower variance power matches the upper power up to logarithms, outside the question's parameter interval.
 
-## Argument
+## New results on characteristic increments and the one-point upper bound
+
+For fixed $0<\lambda<1$, the [second study](characteristic/proof.md) gives
+$$
+ E_{\nu_n}(M_n-\mu n)^2\le C_\lambda n^{3/4}.
+$$
+It removes the logarithm from the earlier concentration approach. A [comparison by successive boundary intervals](characteristic/boundary.md) controls every fixed absolute moment of order $d\ge2$ by a constant times the stationary-input characteristic variance to the power $d/2$.
+
+For $v=2(1+\sqrt\lambda)^2$ and $\mu=2/(1+\sqrt\lambda)-1$, the same study gives
+$$
+ \operatorname{Var}\left(M_{N+n}(n/v)-M_N(0)\right)
+           \ge c_\lambda n^{2/3}\quad (n\le c'_\lambda\sqrt N)
+$$
+in the stationary anchored chain for large $n$. This lower bound concerns a space-time **difference** far from the anchor. Its proof uses [a coupling of displacement laws](characteristic/gluing.md), [reflection of linear coefficients](characteristic/sharp.md) and [curvature of the mean current](characteristic/spread.md). See the [research log and finite checks](characteristic/log.md). This is a separate partial contribution after [#6925](https://github.com/OpenRSI-Foundation/physics-commons/issues/6925).
+
+## Original argument
 
 Read the [theorem and proof guide](proof.md) first. Each plus spin exchanges with the next minus to its right at rate $\lambda$ and each minus exchanges with the next plus at rate one. Without a partner it flips. Across each cut track the times and signs of the transfers. Measure the relative entropy rate $h_n$ of this record against two independent Poisson streams, each of rate $\sqrt\lambda$.
 
@@ -32,6 +47,7 @@ The task calls for expert review. From this directory run the following finite c
 
 ~~~sh
 python3.11 -IB -W error check.py
+python3.11 -IB -W error characteristic/verify.py
 ~~~
 
 [The checks](check.py) test identities and path counting on small systems. The estimates for arbitrarily large systems are analytic. See the [main work log](log.md) and the separate records on [gaps](log-gaps.md), [marked sites](log-marks.md) and [confinement](log-tube.md).
